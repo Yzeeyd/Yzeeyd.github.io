@@ -1,0 +1,55 @@
+{
+  "name": "mnist-mlp",
+  "task": "handwritten digit classification (0-9)",
+  "dataset": "MNIST — 60,000 training / 10,000 test images, 28x28 grayscale",
+  "dataset_source": "https://ossci-datasets.s3.amazonaws.com/mnist/",
+  "augmentation": "one extra copy of the training set with random rotation (±12°) and shift (±2 px)",
+  "architecture": "MLP 784 → 256 (ReLU) → 128 (ReLU) → 10 (softmax)",
+  "framework": "scikit-learn 1.10.0, exported with skl2onnx 1.21.0 (opset 17)",
+  "input": {
+    "name": "input",
+    "shape": [
+      1,
+      784
+    ],
+    "dtype": "float32",
+    "range": "[0, 1], white digit on black"
+  },
+  "outputs": [
+    "probabilities"
+  ],
+  "operators": [
+    "ai.onnx:Add",
+    "ai.onnx:Cast",
+    "ai.onnx:Identity",
+    "ai.onnx:MatMul",
+    "ai.onnx:Relu",
+    "ai.onnx:Softmax"
+  ],
+  "parameters": 235146,
+  "iterations": 17,
+  "train_seconds": 37.1,
+  "test_accuracy": 0.9852,
+  "test_accuracy_sklearn": 0.9852,
+  "per_class_recall": {
+    "0": 0.9949,
+    "1": 0.9938,
+    "2": 0.9845,
+    "3": 0.9832,
+    "4": 0.9837,
+    "5": 0.9888,
+    "6": 0.9833,
+    "7": 0.9844,
+    "8": 0.9856,
+    "9": 0.9693
+  },
+  "test_samples": 10000,
+  "seed": 42,
+  "file_bytes": 941980,
+  "trained_at": "2026-12-12T12:02:03Z",
+  "limitations": [
+    "Test accuracy is measured on MNIST, not on digits drawn in a browser; real-world accuracy on mouse or touch drawings is usually lower.",
+    "A fully-connected network is sensitive to stroke thickness and position; the client centres and rescales the drawing like MNIST, but unusual handwriting styles may still be misread.",
+    "Recognises single digits only; letters or several digits produce meaningless output."
+  ]
+}
