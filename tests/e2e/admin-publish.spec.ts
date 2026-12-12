@@ -74,6 +74,7 @@ test.describe('admin publishes a project', () => {
     await page.getByRole('button', { name: /cover\.png/ }).first().click();
     page.once('dialog', (d) => void d.accept());
     await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
+    await expect(page.getByText('Deleted').first()).toBeVisible();
     // Wait for the delete to finish (storage object AND index row): the dialog
     // closes and the thumbnail leaves the grid. A "Deleted" toast alone could
     // still be the one from deleting the project.
