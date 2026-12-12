@@ -41,6 +41,14 @@ npx supabase db push
 2. Add secrets `SUPABASE_ACCESS_TOKEN` (create one at <https://supabase.com/dashboard/account/tokens>) and `SUPABASE_DB_PASSWORD`, and a variable `SUPABASE_PROJECT_REF`.
 3. Go to **Actions → Apply database migrations → Run workflow**. It runs as a dry run by default. Run it again with "dry run" unticked to apply.
 
+**Option C: in the browser only (nothing to install)**
+
+1. In the Supabase dashboard, open **SQL Editor → New query**.
+2. On GitHub, open `supabase/migrations/20261212000100_core_schema.sql`, click **Copy raw file**, paste it into the editor and click **Run**. If asked to confirm a destructive operation, confirm.
+3. Repeat for `20261212000200_security.sql`, then `20261212000300_storage_and_rpc.sql`, **in that order**, each in a new query.
+
+If you later switch to the CLI, first mark these as applied: `npx supabase migration repair --status applied 20261212000100 20261212000200 20261212000300`.
+
 Check that it worked: in **Table Editor** you should see `projects`, `posts`, `profile` and the other tables, each marked **RLS enabled**. Under **Storage** you should see the buckets `media` (public) and `private`.
 
 > `db push` does not run `supabase/seed.sql`. That's intentional: the hosted database starts empty. The one built-in demo (the handwritten-digit recognizer) can be added from **Admin → AI demos → Add built-in digit recognizer**.
@@ -70,7 +78,18 @@ npm run admin:create
 
 You will be asked for a password; typing is hidden. The script creates a confirmed user and adds it to `public.admin_users`, the allow-list the database checks. Running it again for the same email resets the password.
 
-Afterwards, clear the key from your shell history if your shell records it, for example by running `history -d` on that line or starting the command with a space when `HISTCONTROL=ignorespace` is set.
+**No terminal? Do it in the dashboard instead:**
+
+1. **Authentication → Users → Add user → Create new user.** Enter your email and a strong password (12+ characters), tick **Auto Confirm User**, and create it.
+2. **SQL Editor → New query**, replace the email and run:
+   ```sql
+   insert into public.admin_users (user_id)
+   select id from auth.users where email = 'you@example.com';
+
+   select count(*) as admins from public.admin_users;  -- should be 1
+   ```
+
+If you used the script, clear the key from your shell history if your shell records it, for example by running `history -d` on that line or starting the command with a space when `HISTCONTROL=ignorespace` is set.
 
 ## 5. Configure GitHub Pages
 
