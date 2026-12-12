@@ -1,0 +1,304 @@
+@import 'tailwindcss';
+
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant rtl (&:where([dir='rtl'], [dir='rtl'] *));
+
+/* -----------------------------------------------------------------------------
+   Design tokens. Colours are checked for WCAG AA contrast against the surfaces
+   they are used on (see docs/DESIGN_SYSTEM.md).
+   -------------------------------------------------------------------------- */
+:root {
+  --bg: #f4f5f1;
+  --bg-elev: #eceee8;
+  --surface: #ffffff;
+  --surface-2: #f3f5f2;
+  --line: #dadfd8;
+  --line-strong: #c3cac1;
+  --fg: #0e1620;
+  --fg-muted: #4a5868;
+  --fg-subtle: #647080;
+  --accent: #087a5a;
+  --accent-fg: #ffffff;
+  --accent-soft: #dff3ea;
+  --signal: #9a6412;
+  --signal-soft: #fbefd8;
+  --danger: #b42318;
+  --danger-soft: #fde8e6;
+  --info: #1d5fb8;
+  --grid-dot: rgb(14 22 32 / 0.07);
+  --shadow-window: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 20px 50px -20px rgb(14 22 32 / 0.25),
+    0 2px 10px -2px rgb(14 22 32 / 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a0e13;
+  --bg-elev: #0f141b;
+  --surface: #131a23;
+  --surface-2: #1a2330;
+  --line: #243142;
+  --line-strong: #33445a;
+  --fg: #e7edf4;
+  --fg-muted: #9aa8b8;
+  --fg-subtle: #7d8c9e;
+  --accent: #34d3a0;
+  --accent-fg: #04140e;
+  --accent-soft: #10322a;
+  --signal: #f2b84b;
+  --signal-soft: #3a2c10;
+  --danger: #f87171;
+  --danger-soft: #3b1414;
+  --info: #7ab8ff;
+  --grid-dot: rgb(231 237 244 / 0.06);
+  --shadow-window: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -25px rgb(0 0 0 / 0.7),
+    0 2px 12px -2px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-head);
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-window: var(--shadow-window);
+}
+
+:root {
+  --font-ui: 'Inter Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Space Grotesk Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+}
+:root:lang(ar) {
+  --font-ui: 'IBM Plex Sans Arabic', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-head: 'IBM Plex Sans Arabic', 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --breakpoint-desk: 64rem;
+  --animate-blink: blink 1.1s steps(2, start) infinite;
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    min-height: 100dvh;
+  }
+  :lang(ar) body {
+    line-height: 1.7;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* Arabic is easier to read slightly larger. */
+  :lang(ar) .text-sm {
+    font-size: 0.9rem;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
+/* Motion preferences: system setting or explicit user choice. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) *,
+  html:not([data-motion='full']) *::before,
+  html:not([data-motion='full']) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@layer components {
+  .dot-grid {
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .panel {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .label-mono {
+    @apply font-mono text-[0.7rem] font-medium tracking-[0.08em] text-fg-subtle uppercase;
+  }
+  :lang(ar) .label-mono {
+    @apply font-sans text-xs tracking-normal normal-case;
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    @apply sr-only;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   Rendered Markdown (sanitised HTML from src/lib/markdown.ts)
+   -------------------------------------------------------------------------- */
+.prose-os {
+  @apply text-[0.95rem] leading-7 text-fg;
+  overflow-wrap: anywhere;
+}
+.prose-os > * + * {
+  margin-top: 1em;
+}
+.prose-os h1,
+.prose-os h2,
+.prose-os h3,
+.prose-os h4 {
+  @apply font-display font-semibold tracking-tight text-fg;
+  margin-top: 1.6em;
+}
+.prose-os h1 {
+  @apply text-2xl;
+}
+.prose-os h2 {
+  @apply text-xl;
+}
+.prose-os h3 {
+  @apply text-lg;
+}
+.prose-os a {
+  @apply text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent;
+}
+.prose-os ul {
+  list-style: disc;
+  padding-inline-start: 1.4em;
+}
+.prose-os ol {
+  list-style: decimal;
+  padding-inline-start: 1.4em;
+}
+.prose-os li + li {
+  margin-top: 0.3em;
+}
+.prose-os blockquote {
+  @apply border-s-2 border-accent ps-4 text-fg-muted italic;
+}
+.prose-os code {
+  @apply rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em];
+}
+.prose-os pre {
+  @apply overflow-x-auto rounded-lg border border-line bg-bg-elev p-4 text-sm leading-6;
+  direction: ltr;
+  text-align: left;
+}
+.prose-os pre code {
+  @apply bg-transparent p-0;
+}
+.prose-os img {
+  @apply rounded-lg border border-line;
+}
+.prose-os table {
+  @apply w-full border-collapse text-sm;
+  display: block;
+  overflow-x: auto;
+}
+.prose-os th,
+.prose-os td {
+  @apply border border-line px-3 py-2 text-start;
+}
+.prose-os th {
+  @apply bg-surface-2 font-semibold;
+}
+.prose-os hr {
+  @apply border-line;
+}
+
+/* highlight.js tokens mapped to the palette */
+.hljs-comment,
+.hljs-quote {
+  color: var(--fg-subtle);
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-built_in {
+  color: var(--accent);
+}
+.hljs-string,
+.hljs-attr,
+.hljs-template-tag {
+  color: var(--signal);
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: var(--info);
+}
+.hljs-title,
+.hljs-section,
+.hljs-function .hljs-title {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}
