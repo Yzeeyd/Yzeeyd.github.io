@@ -1,0 +1,1 @@
+-- Local development seed. Runs only on 'supabase db reset' (never on production 'db push').
