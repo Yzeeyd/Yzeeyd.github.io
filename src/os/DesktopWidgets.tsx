@@ -138,16 +138,18 @@ export function SystemMonitor() {
           {t(anyError ? 'os.status.offline' : 'os.status.online')}
         </span>
       </div>
-      <dl className="mt-3 grid grid-cols-2 gap-2">
+      <ul className="mt-3 grid grid-cols-2 gap-2">
         {stats.map((s) => (
-          <Link key={s.key} to={s.to} className="rounded-lg border border-line bg-surface-2 px-3 py-2 hover:border-line-strong">
-            <dt className="text-[0.7rem] text-fg-subtle">{t(s.key)}</dt>
-            <dd className="font-mono text-xl font-semibold text-fg tabular-nums">
-              {s.q.isPending ? '…' : s.q.isError ? '—' : formatNumber(s.q.data?.length ?? 0)}
-            </dd>
-          </Link>
+          <li key={s.key}>
+            <Link to={s.to} className="block rounded-lg border border-line bg-surface-2 px-3 py-2 hover:border-line-strong">
+              <span className="block text-[0.7rem] text-fg-subtle">{t(s.key)}</span>
+              <span className="block font-mono text-xl font-semibold text-fg tabular-nums">
+                {s.q.isPending ? '…' : s.q.isError ? '—' : formatNumber(s.q.data?.length ?? 0)}
+              </span>
+            </Link>
+          </li>
         ))}
-      </dl>
+      </ul>
     </section>
   );
 }

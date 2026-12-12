@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { ShieldAlert } from 'lucide-react';
 import { useI18n } from '@/i18n';
@@ -50,7 +50,26 @@ function RequireAdmin({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+/** Keeps every admin URL (including the sign-in page) out of search indexes. */
+function useNoIndex() {
+  useEffect(() => {
+    let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    const previous = robots?.content ?? null;
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.name = 'robots';
+      document.head.appendChild(robots);
+    }
+    robots.content = 'noindex, nofollow';
+    return () => {
+      if (previous === null) robots.remove();
+      else robots.content = previous;
+    };
+  }, []);
+}
+
 export default function AdminApp() {
+  useNoIndex();
   return (
     <AuthProvider>
       <ErrorBoundary>

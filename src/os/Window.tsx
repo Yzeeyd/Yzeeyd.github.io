@@ -138,7 +138,7 @@ export function OsWindow({ win, focused, constraintsRef }: { win: WindowState; f
         >
           <Icon className={cn('h-4 w-4 shrink-0', app.tile)} aria-hidden="true" />
           <span className="truncate">{title}</span>
-          <span className="hidden truncate font-mono text-[0.7rem] text-fg-subtle md:inline" dir="ltr" aria-hidden="true">
+          <span className="hidden truncate font-mono text-[0.7rem] text-fg-muted md:inline" dir="ltr" aria-hidden="true">
             {win.path}
           </span>
         </h2>
