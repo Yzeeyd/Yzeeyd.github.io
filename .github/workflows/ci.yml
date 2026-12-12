@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DO_NOT_TRACK: '1'
+
+jobs:
+  checks:
+    name: Lint, typecheck, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Placeholder public values: the build only needs them to exist. No database is
+      # reachable here, so postbuild skips the per-slug SEO pages (the SPA fallback covers them).
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder
+      VITE_SITE_URL: https://example.github.io/
+      VITE_BASE_PATH: /
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build # includes the env-safety check and a secret scan of dist/
+
+  database-and-e2e:
+    name: Database (pgTAP), RLS/storage integration, end-to-end
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start local Supabase
+        run: npm run db:start
+      - name: Database tests (pgTAP)
+        run: npx supabase test db
+      - name: Security integration tests (RLS, storage, RPCs)
+        run: npm run test:integration
+      - name: Configure E2E environment
+        run: |
+          STATUS=$(npx supabase status -o json | sed -n '/^{/,$p')
+          SECRET=$(echo "$STATUS" | jq -r '.SECRET_KEY // .SERVICE_ROLE_KEY')
+          PASSWORD=$(openssl rand -base64 30 | tr -d '\n')
+          echo "::add-mask::$SECRET"
+          echo "::add-mask::$PASSWORD"
+          {
+            echo "VITE_SUPABASE_URL=$(echo "$STATUS" | jq -r .API_URL)"
+            echo "VITE_SUPABASE_PUBLISHABLE_KEY=$(echo "$STATUS" | jq -r '.PUBLISHABLE_KEY // .ANON_KEY')"
+            echo "VITE_SITE_URL=http://localhost:5173/"
+            echo "E2E_ADMIN_EMAIL=e2e-admin@example.test"
+            echo "E2E_ADMIN_PASSWORD=$PASSWORD"
+          } >> "$GITHUB_ENV"
+          SUPABASE_URL=$(echo "$STATUS" | jq -r .API_URL) SUPABASE_SECRET_KEY="$SECRET" \
+            ADMIN_EMAIL=e2e-admin@example.test ADMIN_PASSWORD="$PASSWORD" node scripts/create-admin.mjs
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests (acceptance flow, public site, accessibility)
+        run: npm run test:e2e
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+      - name: Stop Supabase
+        if: always()
+        run: npx supabase stop --no-backup

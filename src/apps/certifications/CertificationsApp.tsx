@@ -65,18 +65,18 @@ export default function CertificationsApp() {
                             {name.value}
                           </h3>
                           <T row={c} field="issuer" as="p" className="text-sm text-fg-muted" />
-                          <dl className="text-xs text-fg-subtle">
-                            {c.issued_on && <dd>{t('certs.issued', { date: formatDate(c.issued_on) })}</dd>}
-                            {c.expires_on && !expired && <dd>{t('certs.expires', { date: formatDate(c.expires_on) })}</dd>}
+                          <div className="text-xs text-fg-subtle">
+                            {c.issued_on && <p>{t('certs.issued', { date: formatDate(c.issued_on) })}</p>}
+                            {c.expires_on && !expired && <p>{t('certs.expires', { date: formatDate(c.expires_on) })}</p>}
                             {c.credential_id && (
-                              <div className="mt-1 flex gap-1">
-                                <dt>{t('certs.credentialId')}:</dt>
-                                <dd className="font-mono break-all" dir="ltr">
+                              <p className="mt-1 flex gap-1">
+                                <span>{t('certs.credentialId')}:</span>
+                                <span className="font-mono break-all" dir="ltr">
                                   {c.credential_id}
-                                </dd>
-                              </div>
+                                </span>
+                              </p>
                             )}
-                          </dl>
+                          </div>
                           <T row={c} field="description" as="p" className="line-clamp-3 text-sm text-fg-muted" />
                           {c.skills.length > 0 && (
                             <ul className="flex flex-wrap gap-1">

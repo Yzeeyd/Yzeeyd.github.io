@@ -33,7 +33,7 @@ export function parseImageConfig(raw: unknown): ImageModelConfig {
     mean: triple(c.mean, DEFAULT_IMAGE_CONFIG.mean),
     std: triple(c.std, DEFAULT_IMAGE_CONFIG.std).map((s) => (s === 0 ? 1 : s)) as [number, number, number],
     scale: typeof c.scale === 'number' && c.scale > 0 ? c.scale : DEFAULT_IMAGE_CONFIG.scale,
-    layout: c.layout === 'NHWC' ? 'NHWC' : 'NCHW',
+    layout: typeof c.layout === 'string' && c.layout.toUpperCase() === 'NHWC' ? 'NHWC' : 'NCHW',
     inputName: typeof c.inputName === 'string' ? c.inputName : undefined,
     outputName: typeof c.outputName === 'string' ? c.outputName : undefined,
     topK: Number.isInteger(c.topK) && (c.topK as number) > 0 && (c.topK as number) <= 20 ? (c.topK as number) : DEFAULT_IMAGE_CONFIG.topK,

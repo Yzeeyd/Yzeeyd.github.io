@@ -81,7 +81,7 @@ export default function RecruiterPage() {
             {resolvedTheme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
           </button>
           <Button size="sm" onClick={() => window.print()} icon={<Printer className="h-4 w-4" aria-hidden="true" />}>
-            <span className="hidden sm:inline">{t('recruiter.print')}</span>
+            <span className="sr-only sm:not-sr-only">{t('recruiter.print')}</span>
           </Button>
         </div>
       </header>

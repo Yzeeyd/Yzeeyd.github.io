@@ -450,4 +450,5 @@ export const ar: Record<MessageKey, string> = {
   'admin.demos.runnerHelp': 'طريقة تشغيل العرض. عروض المتصفح تحتاج رابط نموذج أو ملف ‎.onnx مرفوعًا.',
   'admin.sessionExpired': 'انتهت جلستك. يرجى تسجيل الدخول مجددًا.',
   'admin.publicView': 'الصفحة العامة',
+  'admin.generate': 'توليد',
 };

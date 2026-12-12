@@ -40,17 +40,15 @@ export function TopBar({ compact = false }: { compact?: boolean }) {
           'flex h-8 items-center gap-2 rounded-lg border border-line bg-surface px-2.5 text-xs text-fg-muted hover:border-line-strong hover:text-fg',
           compact && 'w-8 justify-center px-0',
         )}
-        aria-label={t('os.commandPalette')}
         aria-keyshortcuts="Control+K Meta+K"
       >
         <Search className="h-3.5 w-3.5" aria-hidden="true" />
+        {/* The visible label doubles as the accessible name, so speech-input users can say what they see. */}
+        <span className={compact ? 'sr-only' : 'sr-only lg:not-sr-only'}>{t('os.commandPalette')}</span>
         {!compact && (
-          <>
-            <span className="hidden lg:inline">{t('os.commandPalette')}</span>
-            <span className="hidden lg:inline" dir="ltr">
-              <Kbd>Ctrl K</Kbd>
-            </span>
-          </>
+          <span className="hidden lg:inline" dir="ltr" aria-hidden="true">
+            <Kbd>Ctrl K</Kbd>
+          </span>
         )}
       </button>
 

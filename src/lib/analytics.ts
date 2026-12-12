@@ -16,7 +16,8 @@ export function trackingAllowed(optOut: boolean): boolean {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean; msDoNotTrack?: string };
   const dnt = nav.doNotTrack ?? (window as unknown as { doNotTrack?: string }).doNotTrack ?? nav.msDoNotTrack;
   if (dnt === '1' || dnt === 'yes' || nav.globalPrivacyControl === true) return false;
-  if (/bot|crawler|spider|headless/i.test(nav.userAgent)) return false;
+  // Crawlers and automated browsers (tests, scrapers) are not visitors.
+  if (nav.webdriver === true || /bot|crawler|spider|headless/i.test(nav.userAgent)) return false;
   return true;
 }
 
