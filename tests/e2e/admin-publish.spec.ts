@@ -74,7 +74,15 @@ test.describe('admin publishes a project', () => {
     await page.getByRole('button', { name: /cover\.png/ }).first().click();
     page.once('dialog', (d) => void d.accept());
     await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
-    await expect(page.getByText('Deleted').first()).toBeVisible();
+    // Wait for the delete to finish (storage object AND index row): the dialog
+    // closes and the thumbnail leaves the grid. A "Deleted" toast alone could
+    // still be the one from deleting the project.
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const objectPath = coverSrc!.split('/object/public/media/')[1]!.split('?')[0]!;
+    await expect(page.locator(`img[src*="${objectPath}"]`)).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator(`img[src*="${objectPath}"]`)).toHaveCount(0);
     const gone = await pub.request.get(coverSrc!);
     expect(gone.status()).toBeGreaterThanOrEqual(400);
 
