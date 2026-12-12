@@ -470,6 +470,7 @@ export const en = {
   'admin.demos.runnerHelp': 'How the demo runs. Browser runners need a model URL or an uploaded .onnx file.',
   'admin.sessionExpired': 'Your session expired. Please sign in again.',
   'admin.publicView': 'Public page',
+  'admin.generate': 'Generate',
 } as const;
 
 export type MessageKey = keyof typeof en;
