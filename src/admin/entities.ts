@@ -417,7 +417,7 @@ export const ENTITIES: EntityDef[] = [
           { name: 'model_path', type: 'file', label: L('Model file (.onnx)', 'ملف النموذج (.onnx)'), folder: 'models', kinds: ['model'] },
           { name: 'model_url', type: 'assetUrl', label: L('…or model URL', '…أو رابط النموذج'), max: 2048, help: L('https:// URL or a path on this site such as /models/mnist-mlp/model.onnx', 'رابط https:// أو مسار في هذا الموقع مثل /models/mnist-mlp/model.onnx') },
           { name: 'labels', type: 'lines', label: L('Class labels (one per line)', 'أسماء الفئات (واحد في كل سطر)'), rows: 4 },
-          { name: 'config', type: 'json', label: L('Runner configuration (JSON)', 'إعدادات المشغّل (JSON)'), rows: 5, help: L('Image classifier: {"inputSize":224,"mean":[0.485,0.456,0.406],"std":[0.229,0.224,0.225],"layout":"nchw"}', 'مصنّف الصور: {"inputSize":224,"mean":[0.485,0.456,0.406],"std":[0.229,0.224,0.225],"layout":"nchw"}') },
+          { name: 'config', type: 'json', label: L('Runner configuration (JSON)', 'إعدادات المشغّل (JSON)'), rows: 5, help: L('Image classifier: {"inputSize":224,"mean":[0.485,0.456,0.406],"std":[0.229,0.224,0.225],"layout":"NCHW"}', 'مصنّف الصور: {"inputSize":224,"mean":[0.485,0.456,0.406],"std":[0.229,0.224,0.225],"layout":"NCHW"}') },
           url('external_url', L('External demo URL', 'رابط العرض الخارجي')),
           url('embed_url', L('Embed URL', 'رابط التضمين')),
         ],

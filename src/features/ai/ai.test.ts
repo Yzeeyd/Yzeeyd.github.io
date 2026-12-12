@@ -87,6 +87,12 @@ describe('image preprocessing', () => {
     expect(cfg.layout).toBe('NHWC');
     expect(typeof cfg.inputSize).toBe('number');
   });
+  it('accepts the layout in any letter case', () => {
+    expect(parseImageConfig({ layout: 'nhwc' }).layout).toBe('NHWC');
+    expect(parseImageConfig({ layout: 'nchw' }).layout).toBe('NCHW');
+    expect(parseImageConfig({ layout: 42 }).layout).toBe('NCHW');
+  });
+
   it('normalises pixels into an NCHW tensor', () => {
     const rgba = new Uint8ClampedArray([255, 0, 0, 255]);
     const t = rgbaToTensorData(rgba, 1, { ...parseImageConfig({}), mean: [0, 0, 0], std: [1, 1, 1], layout: 'NCHW' });
