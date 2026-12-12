@@ -106,13 +106,6 @@ export function AdminLayout() {
 
   useEffect(() => {
     document.title = `${t('admin.title')} · YAZEED AI OS`;
-    let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    if (!robots) {
-      robots = document.createElement('meta');
-      robots.name = 'robots';
-      document.head.appendChild(robots);
-    }
-    robots.content = 'noindex, nofollow';
   }, [t]);
 
   // Move focus to the main region on route change for screen-reader users.
@@ -173,7 +166,7 @@ export function AdminLayout() {
               {session?.user.email}
             </span>
             <Button size="sm" variant="ghost" icon={<LogOut className="h-4 w-4" aria-hidden="true" />} onClick={() => void signOut()}>
-              <span className="hidden sm:inline">{t('admin.signOut')}</span>
+              <span className="sr-only sm:not-sr-only">{t('admin.signOut')}</span>
             </Button>
           </div>
         </header>

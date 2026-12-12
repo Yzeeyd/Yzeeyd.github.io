@@ -81,19 +81,21 @@ export function ProjectView({ detail, preview = false }: { detail: ProjectDetail
           {(title.isFallback || description.isFallback) && <FallbackNotice lang={title.isFallback ? title.lang : description.lang} />}
           <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {role.value && (
-              <div className="flex items-center gap-2">
-                <UserRound className="h-4 w-4 text-fg-subtle" aria-hidden="true" />
+              <div>
                 <dt className="sr-only">{t('projects.role')}</dt>
-                <dd className="text-fg" {...langProps(role)}>
-                  {role.value}
+                <dd className="flex items-center gap-2 text-fg">
+                  <UserRound className="h-4 w-4 text-fg-subtle" aria-hidden="true" />
+                  <span {...langProps(role)}>{role.value}</span>
                 </dd>
               </div>
             )}
             {timeline && (
-              <div className="flex items-center gap-2">
-                <CalendarRange className="h-4 w-4 text-fg-subtle" aria-hidden="true" />
+              <div>
                 <dt className="sr-only">{t('projects.timeline')}</dt>
-                <dd className="text-fg">{timeline}</dd>
+                <dd className="flex items-center gap-2 text-fg">
+                  <CalendarRange className="h-4 w-4 text-fg-subtle" aria-hidden="true" />
+                  {timeline}
+                </dd>
               </div>
             )}
           </dl>
